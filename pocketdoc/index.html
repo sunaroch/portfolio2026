@@ -369,13 +369,19 @@
         align-items: flex-start;
         justify-content: flex-start;
       }
-      .clip { width: 168px; }
+      .clip { width: 210px; }
+      .row { gap: 10px; }
     }
 
     @media (max-width: 480px) {
-      .row .clip {
-        width: calc(50% - 8px);
-        max-width: 168px;
+      .media {
+        width: calc(100% + 24px);
+        max-width: none;
+        margin-left: -12px;
+      }
+      .row:has(.clip + .clip) .clip {
+        width: calc(50% - 5px);
+        max-width: none;
       }
     }
 
