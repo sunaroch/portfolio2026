@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Pocket — Sun Aroch</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #000;
+      color: #c0bdb8;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      min-height: 100dvh;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(28px + env(safe-area-inset-top, 0px))
+               calc(28px + env(safe-area-inset-right, 0px))
+               16px
+               calc(28px + env(safe-area-inset-left, 0px));
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 21px;
+      color: #c0bdb8;
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.92) 40%, rgba(0,0,0,0));
+    }
+
+    nav a {
+      color: #c0bdb8;
+      text-decoration: none;
+      pointer-events: all;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      nav a:hover { color: #fff; }
+    }
+
+    .nav-name {
+      pointer-events: all;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .nav-info {
+      position: relative;
+      display: inline-block;
+    }
+
+    .info-dropdown {
+      position: absolute;
+      top: calc(100% + 16px);
+      right: 0;
+      width: 320px;
+      text-align: right;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 300;
+      color: #c0bdb8;
+      line-height: 1.8;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .info-dropdown.open {
+      opacity: 1;
+      pointer-events: all;
+      transform: translateY(0);
+    }
+
+    .info-dropdown b {
+      font-weight: 600;
+    }
+
+    .info-dropdown a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid #444;
+    }
+
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: calc(120px + env(safe-area-inset-top, 0px)) 28px calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .site-mark {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 56px;
+    }
+
+    .site-mark img {
+      width: min(420px, 86%);
+      height: auto;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 20px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 300;
+      color: #c0bdb8;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .section-label {
+      color: #777;
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .lede,
+    .gizmo p,
+    .principles li,
+    .notes li,
+    .next li {
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      line-height: 1.6;
+      font-weight: 300;
+      color: #999;
+    }
+
+    .lede {
+      margin-bottom: 28px;
+    }
+
+    .principles,
+    .notes,
+    .next {
+      list-style: none;
+    }
+
+    .principles li + li,
+    .notes li + li,
+    .next li + li {
+      margin-top: 14px;
+    }
+
+    .principles b {
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c0bdb8;
+    }
+
+    .block {
+      margin-top: 88px;
+    }
+
+    .gizmo {
+      margin-top: 72px;
+    }
+
+    .gizmo .project-title {
+      margin-bottom: 20px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .clip {
+      width: 220px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      background: #000;
+    }
+
+    .gizmo p {
+      margin-bottom: 18px;
+      max-width: 42em;
+    }
+
+    .kicker {
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .refs img {
+      width: 160px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .ref-link {
+      font-size: 14px;
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      line-height: 1.6;
+      color: #999;
+    }
+
+    .ref-link a {
+      color: #c0bdb8;
+      text-decoration: none;
+      border-bottom: 1px solid #444;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .ref-link a:hover { color: #fff; border-color: #888; }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: calc(20px + env(safe-area-inset-top, 0px))
+                 calc(20px + env(safe-area-inset-right, 0px))
+                 16px
+                 calc(20px + env(safe-area-inset-left, 0px));
+        font-size: 18px;
+      }
+      .nav-links {
+        gap: 32px;
+        pointer-events: all;
+      }
+      .nav-links a {
+        padding: 6px 0;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .info-dropdown {
+        right: auto;
+        left: 0;
+        text-align: left;
+        width: calc(100vw - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+        max-width: 280px;
+        max-height: min(70vh, 480px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        background: rgba(0,0,0,0.92);
+        padding: 4px 0 12px;
+      }
+      main {
+        padding: calc(168px + env(safe-area-inset-top, 0px)) 20px calc(72px + env(safe-area-inset-bottom, 0px));
+      }
+      .site-mark { margin-bottom: 40px; }
+      .block { margin-top: 72px; }
+      .gizmo { margin-top: 56px; }
+      .clip { width: 168px; }
+    }
+
+    @media (max-width: 480px) {
+      .row .clip {
+        width: calc(50% - 8px);
+        max-width: 168px;
+      }
+    }
+
+    @keyframes _overlayFadeIn {
+      from { opacity: 1; }
+      to   { opacity: 0; }
+    }
+    #page-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      pointer-events: none;
+      animation: _overlayFadeIn 0.6s ease forwards;
+    }
+  </style>
+</head>
+<body>
+  <div id="page-overlay"></div>
+
+  <nav>
+    <a class="nav-name" href="/index.html">Sun Aroch</a>
+    <div class="nav-links">
+      <a href="/work.html">Work</a>
+      <div class="nav-info" id="nav-info">
+        <a href="#">Info</a>
+        <div class="info-dropdown" id="info-dropdown">
+          <b>SUN AROCH</b> IS A <b>CREATIVE TECHNOLOGIST</b><br>
+          <b>DESIGNER</b><br>
+          <b>PROGRAMMER</b><br>
+          <b>MUSICIAN</b><br>
+          <b>ARTIST</b><br>
+          FROM NYC<br><br>
+          <b>BACHELORS</b>: COMPUTER SCIENCE @ BARNARD<br>
+          <b>MASTER</b>: APPLIED AI FOR ART AND DESIGN @ ELISAVA (current)<br><br>
+          <b>EMAIL</b>: AROCHSUN@GMAIL.COM<br>
+          <a href="https://www.instagram.com/sunaroch/" target="_blank"><b>INSTAGRAM</b></a><br>
+          <a href="https://www.linkedin.com/in/sunaroch" target="_blank"><b>LINKEDIN</b></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="site-mark">
+      <img src="/public/logo.png" alt="Logo">
+    </div>
+
+    <h1 class="project-title">Pocket positioning</h1>
+
+    <p class="lede">I treat Pocket as an instrument for my practice in image making and tool making. Each gizmo carries my eye, but the visual output depends entirely on what the user brings to it. I want my daily posting on Instagram and my gizmos on Pocket to feed each other in a cycle, so what I make and share on one becomes material and inspiration for the other.</p>
+
+    <ul class="principles">
+      <li><b>Minimal interface:</b> Animation shows how a gizmo works so there's very little text, and secondary features live in gestures (click, drag, pinch, etc) for people to discover.</li>
+      <li><b>My gizmos take any input:</b> a photo, a video or the live camera. The tool stays fixed and the input changes, which is where an infinite range of results comes from.</li>
+      <li><b>Digital recycling:</b> working with images that already exist and rebuilding them into new compositions.</li>
+      <li><b>Collage:</b> cutting, layering and recombining images so something new comes out of the connections between them.</li>
+    </ul>
+
+    <section class="block">
+      <h2 class="section-label">Gizmos</h2>
+
+      <article class="gizmo">
+        <h3 class="project-title">PrintMax</h3>
+        <div class="row">
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/1-printmax.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/1-printmax.gif" alt="PrintMax">
+          </video>
+        </div>
+        <p>A receipt-style label printer that prints you from the live camera, frame after frame, as dithered black and white labels with barcodes. My most loved gizmo so far: 3.1K likes, 109 comments, 116 reposts and 214 shares.</p>
+        <h4 class="section-label kicker">What I learned:</h4>
+        <ul class="notes">
+          <li>The hidden live camera catches people off guard. They don't realize it's on until they tap the printer.</li>
+          <li>The realistic printer contrasts well with the digital halftone effect.</li>
+          <li>It's simple and very shareable.</li>
+        </ul>
+      </article>
+
+      <article class="gizmo">
+        <h3 class="project-title">Stress Ball</h3>
+        <div class="row">
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/2-stress-ball-a.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/2-stress-ball-a.gif" alt="Stress Ball">
+          </video>
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/2-stress-ball-b.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/2-stress-ball-b.gif" alt="Stress Ball">
+          </video>
+        </div>
+        <p>Photos wrapped around a soft 3D ball that you squeeze and drag, and the images stretch and fold with it. You can add your own images.</p>
+        <h4 class="section-label kicker">What I learned:</h4>
+        <ul class="notes">
+          <li>Adding vibrations on hits helps with the fun-ness of the gizmo.</li>
+          <li>Squishing a photo makes it feel like a material instead of a flat picture.</li>
+        </ul>
+      </article>
+
+      <article class="gizmo">
+        <h3 class="project-title">Crinkle Part 1</h3>
+        <div class="row">
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/3-crinkle-part-1.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/3-crinkle-part-1.gif" alt="Crinkle Part 1">
+          </video>
+        </div>
+        <p>A way of showing digital images so they look almost physical.</p>
+        <h4 class="section-label kicker">What I learned:</h4>
+        <ul class="notes">
+          <li>Crinkle became a lesson in 3D rendering with AI.</li>
+          <li>Making a digital image feel like paper depends on the small details: the curl, the shadow, the texture.</li>
+        </ul>
+      </article>
+
+      <article class="gizmo">
+        <h3 class="project-title">Crinkle Part 2: Folding and Ripping</h3>
+        <div class="row">
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/4-crinkle-part-2-a.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/4-crinkle-part-2-a.gif" alt="Crinkle Part 2">
+          </video>
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/4-crinkle-part-2-b.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/4-crinkle-part-2-b.gif" alt="Crinkle Part 2">
+          </video>
+        </div>
+        <p>A follow-up to Crinkle where you can realistically fold and rip any image.</p>
+        <h4 class="section-label kicker">What I learned:</h4>
+        <ul class="notes">
+          <li>This was a really difficult process. It's hard to make an agent understand the physics of folding and ripping paper.</li>
+          <li>It took a lot of visual references to get the folds and tears to behave like real paper.</li>
+        </ul>
+        <h4 class="section-label kicker">References:</h4>
+        <div class="refs">
+          <img src="/pocketdoc/assets/4-crinkle-reference-1.png" alt="Crinkle reference" width="469" height="565" loading="lazy">
+          <img src="/pocketdoc/assets/4-crinkle-reference-2.png" alt="Crinkle reference" width="480" height="528" loading="lazy">
+          <img src="/pocketdoc/assets/4-crinkle-reference-3.png" alt="Crinkle reference" width="550" height="537" loading="lazy">
+        </div>
+      </article>
+
+      <article class="gizmo">
+        <h3 class="project-title">Sunny's World</h3>
+        <div class="row">
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/5-sunnys-world.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/5-sunnys-world.gif" alt="Sunny's World">
+          </video>
+        </div>
+        <p>Hundreds of my photos floating in space. Double tap to change the arrangement.</p>
+        <h4 class="section-label kicker">What I learned:</h4>
+        <ul class="notes">
+          <li>An archive at this scale looks completely different from scrolling a camera roll.</li>
+        </ul>
+        <h4 class="section-label kicker">References:</h4>
+        <p class="ref-link"><a href="https://multiplestates.co.uk/" target="_blank" rel="noopener noreferrer">multiplestates.co.uk</a> (opens in a new tab)</p>
+      </article>
+
+      <article class="gizmo">
+        <h3 class="project-title">Memory Cube</h3>
+        <div class="row">
+          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+            <source src="/pocketdoc/assets/6-memory-cube.mp4" type="video/mp4">
+            <img src="/pocketdoc/assets/6-memory-cube.gif" alt="Memory Cube">
+          </video>
+        </div>
+        <p>A Rubik's cube with photos on each face. Twisting it scrambles them into new combinations. Double tap to add your own photos.</p>
+        <h4 class="section-label kicker">What I learned:</h4>
+        <ul class="notes">
+          <li>Putting personal images onto an object that's already nostalgic, like a Rubik's cube, makes it feel unexpectedly moving. The memories and the toy hold each other.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="block">
+      <h2 class="section-label">What's next</h2>
+      <ul class="next">
+        <li>Build a skill for my style, so every new gizmo starts from the same visual language.</li>
+        <li>Keep the cycle going between my daily practice on Instagram and Pocket: making visuals that interest me, posting them, and letting what I post shape the next gizmo.</li>
+        <li>Do more archival work?</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const navInfo = document.getElementById('nav-info');
+    const infoDropdown = document.getElementById('info-dropdown');
+    navInfo.querySelector('a').addEventListener('click', (e) => {
+      e.preventDefault();
+      infoDropdown.classList.toggle('open');
+    });
+    infoDropdown.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', (e) => {
+      if (!navInfo.contains(e.target)) infoDropdown.classList.remove('open');
+    });
+
+    document.querySelectorAll('video').forEach((video) => {
+      const play = () => { video.play().catch(() => {}); };
+      video.addEventListener('loadeddata', play);
+      play();
+    });
+  </script>
+
+  <script>
+    const _overlay = document.getElementById('page-overlay');
+    function _navigateTo(url) {
+      _overlay.style.animation = 'none';
+      _overlay.style.transition = 'none';
+      _overlay.style.opacity = '0';
+      void _overlay.offsetHeight;
+      _overlay.style.transition = 'opacity 0.5s ease';
+      _overlay.style.opacity = '1';
+      _overlay.style.pointerEvents = 'all';
+      setTimeout(() => { window.location.href = url; }, 500);
+    }
+    document.querySelectorAll('a[href]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href && !href.startsWith('#') && !href.startsWith('http') && !href.startsWith('mailto')) {
+        a.addEventListener('click', e => { e.preventDefault(); _navigateTo(href); });
+      }
+    });
+    window.addEventListener('pageshow', e => {
+      if (e.persisted) {
+        _overlay.style.transition = 'none';
+        _overlay.style.opacity = '0';
+        _overlay.style.pointerEvents = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
