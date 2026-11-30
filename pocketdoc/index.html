@@ -115,21 +115,32 @@
     }
 
     main {
-      max-width: 680px;
-      margin: 0 auto;
+      width: 100%;
       padding: calc(120px + env(safe-area-inset-top, 0px)) 28px calc(96px + env(safe-area-inset-bottom, 0px));
     }
 
     .site-mark {
       display: flex;
-      justify-content: center;
-      margin-bottom: 56px;
+      justify-content: flex-start;
+      margin-bottom: 36px;
     }
 
     .site-mark img {
-      width: min(420px, 86%);
+      width: min(320px, 72%);
       height: auto;
       display: block;
+    }
+
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 48px 64px;
+    }
+
+    .intro .copy {
+      flex: 1 1 360px;
+      max-width: 640px;
     }
 
     .project-title {
@@ -174,6 +185,12 @@
       list-style: none;
     }
 
+    .principles {
+      flex: 0 1 420px;
+      max-width: 420px;
+      padding-top: 8px;
+    }
+
     .principles li + li,
     .notes li + li,
     .next li + li {
@@ -192,19 +209,42 @@
     }
 
     .gizmo {
-      margin-top: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px 64px;
+      margin-top: 28px;
+    }
+
+    .gizmo + .gizmo {
+      margin-top: 96px;
+    }
+
+    .copy {
+      flex: 1 1 320px;
+      max-width: 560px;
+      min-width: 0;
     }
 
     .gizmo .project-title {
       margin-bottom: 20px;
     }
 
+    .media {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 28px;
+      max-width: 100%;
+    }
+
     .row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 16px;
       align-items: flex-start;
-      margin-bottom: 22px;
     }
 
     .clip {
@@ -225,11 +265,17 @@
       margin-bottom: 12px;
     }
 
+    .closer {
+      max-width: 560px;
+    }
+
     .refs {
       display: flex;
       flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 12px;
       align-items: flex-start;
+      max-width: 504px;
     }
 
     .refs img {
@@ -258,6 +304,26 @@
 
     @media (hover: hover) and (pointer: fine) {
       .ref-link a:hover { color: #fff; border-color: #888; }
+    }
+
+    @media (max-width: 1100px) {
+      .gizmo {
+        flex-direction: column;
+        gap: 28px;
+      }
+      .gizmo + .gizmo { margin-top: 72px; }
+      .media,
+      .row,
+      .refs {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+      .copy { max-width: 640px; }
+    }
+
+    @media (max-width: 900px) {
+      .intro { flex-direction: column; gap: 32px; }
+      .principles { max-width: 640px; }
     }
 
     @media (max-width: 768px) {
@@ -296,9 +362,26 @@
       main {
         padding: calc(168px + env(safe-area-inset-top, 0px)) 20px calc(72px + env(safe-area-inset-bottom, 0px));
       }
-      .site-mark { margin-bottom: 40px; }
+      .site-mark { margin-bottom: 28px; }
       .block { margin-top: 72px; }
-      .gizmo { margin-top: 56px; }
+      .intro,
+      .gizmo {
+        flex-direction: column;
+        gap: 28px;
+      }
+      .gizmo + .gizmo { margin-top: 64px; }
+      .intro .copy,
+      .copy,
+      .principles,
+      .closer {
+        max-width: none;
+      }
+      .media,
+      .row,
+      .refs {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
       .clip { width: 168px; }
     }
 
@@ -354,133 +437,161 @@
       <img src="/public/logo.png" alt="Logo">
     </div>
 
-    <h1 class="project-title">Pocket positioning</h1>
-
-    <p class="lede">I treat Pocket as an instrument for my practice in image making and tool making. Each gizmo carries my eye, but the visual output depends entirely on what the user brings to it. I want my daily posting on Instagram and my gizmos on Pocket to feed each other in a cycle, so what I make and share on one becomes material and inspiration for the other.</p>
-
-    <ul class="principles">
-      <li><b>Minimal interface:</b> Animation shows how a gizmo works so there's very little text, and secondary features live in gestures (click, drag, pinch, etc) for people to discover.</li>
-      <li><b>My gizmos take any input:</b> a photo, a video or the live camera. The tool stays fixed and the input changes, which is where an infinite range of results comes from.</li>
-      <li><b>Digital recycling:</b> working with images that already exist and rebuilding them into new compositions.</li>
-      <li><b>Collage:</b> cutting, layering and recombining images so something new comes out of the connections between them.</li>
-    </ul>
+    <div class="intro">
+      <div class="copy">
+        <h1 class="project-title">Pocket positioning</h1>
+        <p class="lede">I treat Pocket as an instrument for my practice in image making and tool making. Each gizmo carries my eye, but the visual output depends entirely on what the user brings to it. I want my daily posting on Instagram and my gizmos on Pocket to feed each other in a cycle, so what I make and share on one becomes material and inspiration for the other.</p>
+      </div>
+      <ul class="principles">
+        <li><b>Minimal interface:</b> Animation shows how a gizmo works so there's very little text, and secondary features live in gestures (click, drag, pinch, etc) for people to discover.</li>
+        <li><b>My gizmos take any input:</b> a photo, a video or the live camera. The tool stays fixed and the input changes, which is where an infinite range of results comes from.</li>
+        <li><b>Digital recycling:</b> working with images that already exist and rebuilding them into new compositions.</li>
+        <li><b>Collage:</b> cutting, layering and recombining images so something new comes out of the connections between them.</li>
+      </ul>
+    </div>
 
     <section class="block">
       <h2 class="section-label">Gizmos</h2>
 
       <article class="gizmo">
-        <h3 class="project-title">PrintMax</h3>
-        <div class="row">
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/1-printmax.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/1-printmax.gif" alt="PrintMax">
-          </video>
+        <div class="copy">
+          <h3 class="project-title">PrintMax</h3>
+          <p>A receipt-style label printer that prints you from the live camera, frame after frame, as dithered black and white labels with barcodes. My most loved gizmo so far: 3.1K likes, 109 comments, 116 reposts and 214 shares.</p>
+          <h4 class="section-label kicker">What I learned:</h4>
+          <ul class="notes">
+            <li>The hidden live camera catches people off guard. They don't realize it's on until they tap the printer.</li>
+            <li>The realistic printer contrasts well with the digital halftone effect.</li>
+            <li>It's simple and very shareable.</li>
+          </ul>
         </div>
-        <p>A receipt-style label printer that prints you from the live camera, frame after frame, as dithered black and white labels with barcodes. My most loved gizmo so far: 3.1K likes, 109 comments, 116 reposts and 214 shares.</p>
-        <h4 class="section-label kicker">What I learned:</h4>
-        <ul class="notes">
-          <li>The hidden live camera catches people off guard. They don't realize it's on until they tap the printer.</li>
-          <li>The realistic printer contrasts well with the digital halftone effect.</li>
-          <li>It's simple and very shareable.</li>
-        </ul>
-      </article>
-
-      <article class="gizmo">
-        <h3 class="project-title">Stress Ball</h3>
-        <div class="row">
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/2-stress-ball-a.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/2-stress-ball-a.gif" alt="Stress Ball">
-          </video>
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/2-stress-ball-b.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/2-stress-ball-b.gif" alt="Stress Ball">
-          </video>
-        </div>
-        <p>Photos wrapped around a soft 3D ball that you squeeze and drag, and the images stretch and fold with it. You can add your own images.</p>
-        <h4 class="section-label kicker">What I learned:</h4>
-        <ul class="notes">
-          <li>Adding vibrations on hits helps with the fun-ness of the gizmo.</li>
-          <li>Squishing a photo makes it feel like a material instead of a flat picture.</li>
-        </ul>
-      </article>
-
-      <article class="gizmo">
-        <h3 class="project-title">Crinkle Part 1</h3>
-        <div class="row">
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/3-crinkle-part-1.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/3-crinkle-part-1.gif" alt="Crinkle Part 1">
-          </video>
-        </div>
-        <p>A way of showing digital images so they look almost physical.</p>
-        <h4 class="section-label kicker">What I learned:</h4>
-        <ul class="notes">
-          <li>Crinkle became a lesson in 3D rendering with AI.</li>
-          <li>Making a digital image feel like paper depends on the small details: the curl, the shadow, the texture.</li>
-        </ul>
-      </article>
-
-      <article class="gizmo">
-        <h3 class="project-title">Crinkle Part 2: Folding and Ripping</h3>
-        <div class="row">
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/4-crinkle-part-2-a.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/4-crinkle-part-2-a.gif" alt="Crinkle Part 2">
-          </video>
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/4-crinkle-part-2-b.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/4-crinkle-part-2-b.gif" alt="Crinkle Part 2">
-          </video>
-        </div>
-        <p>A follow-up to Crinkle where you can realistically fold and rip any image.</p>
-        <h4 class="section-label kicker">What I learned:</h4>
-        <ul class="notes">
-          <li>This was a really difficult process. It's hard to make an agent understand the physics of folding and ripping paper.</li>
-          <li>It took a lot of visual references to get the folds and tears to behave like real paper.</li>
-        </ul>
-        <h4 class="section-label kicker">References:</h4>
-        <div class="refs">
-          <img src="/pocketdoc/assets/4-crinkle-reference-1.png" alt="Crinkle reference" width="469" height="565" loading="lazy">
-          <img src="/pocketdoc/assets/4-crinkle-reference-2.png" alt="Crinkle reference" width="480" height="528" loading="lazy">
-          <img src="/pocketdoc/assets/4-crinkle-reference-3.png" alt="Crinkle reference" width="550" height="537" loading="lazy">
+        <div class="media">
+          <div class="row">
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/1-printmax.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/1-printmax.gif" alt="PrintMax">
+            </video>
+          </div>
         </div>
       </article>
 
       <article class="gizmo">
-        <h3 class="project-title">Sunny's World</h3>
-        <div class="row">
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/5-sunnys-world.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/5-sunnys-world.gif" alt="Sunny's World">
-          </video>
+        <div class="copy">
+          <h3 class="project-title">Stress Ball</h3>
+          <p>Photos wrapped around a soft 3D ball that you squeeze and drag, and the images stretch and fold with it. You can add your own images.</p>
+          <h4 class="section-label kicker">What I learned:</h4>
+          <ul class="notes">
+            <li>Adding vibrations on hits helps with the fun-ness of the gizmo.</li>
+            <li>Squishing a photo makes it feel like a material instead of a flat picture.</li>
+          </ul>
         </div>
-        <p>Hundreds of my photos floating in space. Double tap to change the arrangement.</p>
-        <h4 class="section-label kicker">What I learned:</h4>
-        <ul class="notes">
-          <li>An archive at this scale looks completely different from scrolling a camera roll.</li>
-        </ul>
-        <h4 class="section-label kicker">References:</h4>
-        <p class="ref-link"><a href="https://multiplestates.co.uk/" target="_blank" rel="noopener noreferrer">multiplestates.co.uk</a> (opens in a new tab)</p>
+        <div class="media">
+          <div class="row">
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/2-stress-ball-a.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/2-stress-ball-a.gif" alt="Stress Ball">
+            </video>
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/2-stress-ball-b.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/2-stress-ball-b.gif" alt="Stress Ball">
+            </video>
+          </div>
+        </div>
       </article>
 
       <article class="gizmo">
-        <h3 class="project-title">Memory Cube</h3>
-        <div class="row">
-          <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
-            <source src="/pocketdoc/assets/6-memory-cube.mp4" type="video/mp4">
-            <img src="/pocketdoc/assets/6-memory-cube.gif" alt="Memory Cube">
-          </video>
+        <div class="copy">
+          <h3 class="project-title">Crinkle Part 1</h3>
+          <p>A way of showing digital images so they look almost physical.</p>
+          <h4 class="section-label kicker">What I learned:</h4>
+          <ul class="notes">
+            <li>Crinkle became a lesson in 3D rendering with AI.</li>
+            <li>Making a digital image feel like paper depends on the small details: the curl, the shadow, the texture.</li>
+          </ul>
         </div>
-        <p>A Rubik's cube with photos on each face. Twisting it scrambles them into new combinations. Double tap to add your own photos.</p>
-        <h4 class="section-label kicker">What I learned:</h4>
-        <ul class="notes">
-          <li>Putting personal images onto an object that's already nostalgic, like a Rubik's cube, makes it feel unexpectedly moving. The memories and the toy hold each other.</li>
-        </ul>
+        <div class="media">
+          <div class="row">
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/3-crinkle-part-1.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/3-crinkle-part-1.gif" alt="Crinkle Part 1">
+            </video>
+          </div>
+        </div>
+      </article>
+
+      <article class="gizmo">
+        <div class="copy">
+          <h3 class="project-title">Crinkle Part 2: Folding and Ripping</h3>
+          <p>A follow-up to Crinkle where you can realistically fold and rip any image.</p>
+          <h4 class="section-label kicker">What I learned:</h4>
+          <ul class="notes">
+            <li>This was a really difficult process. It's hard to make an agent understand the physics of folding and ripping paper.</li>
+            <li>It took a lot of visual references to get the folds and tears to behave like real paper.</li>
+          </ul>
+        </div>
+        <div class="media">
+          <div class="row">
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/4-crinkle-part-2-a.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/4-crinkle-part-2-a.gif" alt="Crinkle Part 2">
+            </video>
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/4-crinkle-part-2-b.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/4-crinkle-part-2-b.gif" alt="Crinkle Part 2">
+            </video>
+          </div>
+          <div class="ref-block">
+            <h4 class="section-label kicker">References:</h4>
+            <div class="refs">
+              <img src="/pocketdoc/assets/4-crinkle-reference-1.png" alt="Crinkle reference" width="469" height="565" loading="lazy">
+              <img src="/pocketdoc/assets/4-crinkle-reference-2.png" alt="Crinkle reference" width="480" height="528" loading="lazy">
+              <img src="/pocketdoc/assets/4-crinkle-reference-3.png" alt="Crinkle reference" width="550" height="537" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="gizmo">
+        <div class="copy">
+          <h3 class="project-title">Sunny's World</h3>
+          <p>Hundreds of my photos floating in space. Double tap to change the arrangement.</p>
+          <h4 class="section-label kicker">What I learned:</h4>
+          <ul class="notes">
+            <li>An archive at this scale looks completely different from scrolling a camera roll.</li>
+          </ul>
+          <h4 class="section-label kicker">References:</h4>
+          <p class="ref-link"><a href="https://multiplestates.co.uk/" target="_blank" rel="noopener noreferrer">multiplestates.co.uk</a> (opens in a new tab)</p>
+        </div>
+        <div class="media">
+          <div class="row">
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/5-sunnys-world.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/5-sunnys-world.gif" alt="Sunny's World">
+            </video>
+          </div>
+        </div>
+      </article>
+
+      <article class="gizmo">
+        <div class="copy">
+          <h3 class="project-title">Memory Cube</h3>
+          <p>A Rubik's cube with photos on each face. Twisting it scrambles them into new combinations. Double tap to add your own photos.</p>
+          <h4 class="section-label kicker">What I learned:</h4>
+          <ul class="notes">
+            <li>Putting personal images onto an object that's already nostalgic, like a Rubik's cube, makes it feel unexpectedly moving. The memories and the toy hold each other.</li>
+          </ul>
+        </div>
+        <div class="media">
+          <div class="row">
+            <video class="clip" autoplay loop muted playsinline preload="auto" width="480" height="1040">
+              <source src="/pocketdoc/assets/6-memory-cube.mp4" type="video/mp4">
+              <img src="/pocketdoc/assets/6-memory-cube.gif" alt="Memory Cube">
+            </video>
+          </div>
+        </div>
       </article>
     </section>
 
-    <section class="block">
+    <section class="block closer">
       <h2 class="section-label">What's next</h2>
       <ul class="next">
         <li>Build a skill for my style, so every new gizmo starts from the same visual language.</li>
